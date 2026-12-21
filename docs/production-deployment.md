@@ -75,7 +75,7 @@ What this does:
 ### 2. Deploy Firebase Hosting (report + API proxy)
 ```bash
 # Deploys the static benchmark report and the /api/** rewrite that
-# routes https://thrifty-router.jking.ai/api/... -> Cloud Run
+# routes https://<your-domain>/api/... -> Cloud Run
 bash scripts/deploy.sh report
 ```
 
@@ -97,7 +97,7 @@ To preview the site locally with the same clean-URL behavior as production, run 
 firebase emulators:start --only hosting --project jking-ai-labs
 ```
 
-**Custom domain.** `thrifty-router.jking.ai` is attached to the Hosting site as a Firebase custom domain. In Cloudflare DNS (zone `jking.ai`) it is a proxied CNAME to `thrifty-router.web.app` plus the `hosting-site=thrifty-router` TXT record Firebase uses for ownership. The zone runs SSL Full (strict), so a new Firebase custom domain has to start as a DNS-only record until Firebase reports the certificate active; flip it to proxied after that.
+**Custom domain.** To serve from your own domain, attach it to the Hosting site as a Firebase custom domain and add the CNAME and ownership TXT records Firebase gives you. If your DNS provider runs strict SSL (for example Cloudflare Full (strict)), start the record as DNS-only until Firebase reports the certificate active, then switch it to proxied.
 
 ### 3. Deploy All
 ```bash
@@ -108,10 +108,10 @@ bash scripts/deploy.sh all
 
 ## Post-Deployment Smoke Verification
 
-Verify that the live endpoint is functioning correctly using the automated smoke test script:
+Verify that your deployed endpoint is functioning correctly using the automated smoke test script:
 
 ```bash
-bash backend/scripts/smoke.sh https://thrifty-router.jking.ai <your-api-key>
+bash backend/scripts/smoke.sh https://<your-domain> <your-api-key>
 ```
 
 The smoke script tests:
